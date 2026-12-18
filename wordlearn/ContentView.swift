@@ -12,12 +12,14 @@ private let adUnitID = "ca-app-pub-2114011327177161/5483748505"
     
     @State private var entryData = ""
     @State private var entryDataTurkish = ""
+    @State private var notificationDenied = false
+    
     @AppStorage("aktiveEngWord") private var learnedWord = ""
     @AppStorage("aktiveTurkWord") private var learnedWordT = ""
     @FocusState private var keyboardOpen: Bool
     @AppStorage("firstDowload") private var firstDown = false
     @AppStorage("openNotf") private var isVoiceOVer = false
-    @State private var notificationDenied = false
+   
     
     private let synthesizer = AVSpeechSynthesizer()
     private let synthesizerFile = AVSpeechSynthesizer()
@@ -156,7 +158,7 @@ private let adUnitID = "ca-app-pub-2114011327177161/5483748505"
                                 .frame(maxWidth: .infinity, alignment: .leading)
                                 
                                 Button("Yenile",systemImage:"arrow.trianglehead.2.clockwise") {
-                                    rastgeleKelimeSec()
+                                    randomWordChoose()
                                 }
                                 .font(.subheadline)
                                 .fontWeight(.semibold)
@@ -238,7 +240,7 @@ private let adUnitID = "ca-app-pub-2114011327177161/5483748505"
         scheduleSpecificHours(hours: notificationHours)
     }
     
-    private func rastgeleKelimeSec() {
+    private func randomWordChoose() {
         let candidates = words.filter { $0.engWord != learnedWord }
         if let newWord = (candidates.isEmpty ? words : candidates).randomElement() {
             withAnimation(.snappy) {
@@ -350,7 +352,7 @@ private let adUnitID = "ca-app-pub-2114011327177161/5483748505"
                 
                 var dateComponents = DateComponents()
                 dateComponents.hour = hour
-                dateComponents.minute = 20
+                dateComponents.minute = 0
                 
                 let trigger = UNCalendarNotificationTrigger(dateMatching: dateComponents, repeats: true)
                 let request = UNNotificationRequest(
@@ -400,11 +402,22 @@ struct WordLearnHeaderView: View {
                         .padding(.horizontal, 6)
                         .padding(.vertical, 2)
                         .background(Color(red: 0.04, green: 0.16, blue: 0.34), in: Capsule())
+
+                   
                 }
 
-                Text("Bildirimle Kelime Öğren")
-                    .font(.caption.weight(.medium))
-                    .foregroundStyle(Color(red: 0.04, green: 0.16, blue: 0.34).opacity(0.75))
+                HStack(spacing: 12){
+                    Text("Bildirimle Kelime Öğren")
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(Color(red: 0.04, green: 0.16, blue: 0.34).opacity(0.75))
+                    Spacer()
+                    ShareLink(item: URL(string:"https://apps.apple.com/app/id6847480137")!,
+                              message: Text("Bildirimle Kelime Öğren!!"))
+                    {
+                        Label("",systemImage: "square.and.arrow.up")
+                            
+                    }
+                }
             }
 
             Spacer()
